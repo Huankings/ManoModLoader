@@ -136,3 +136,12 @@ Wathe `RoleNameHudApi.registerAdditionalLine(...)` 注册，由 Wathe 自动排�
 如果 Wathe 的准心布局 API 有变化，必须先构建 Wathe、替换 Harpy 的 `libs/wathe-*.jar`，
 再构建 Harpy，并把新的 Harpy jar 同步到依赖扩展。
 
+## 非存活观察者显示身份接入
+
+玩家观察者职业色通过 Wathe `ObserverRoleDisplayApi.resolvePlayerDisplay` 解析。`ObserverRoleColorInstinctHandler` 的最高优先级先统一观看资格，具体临时身份在 Wathe 显示 API 的独立 priority 链内覆盖。
+
+`RoleNameHudApi.TargetLineContext.targetRole()` 提供解析后的显示职业，`detailsSourceUuid()` 提供身体词条资料来源。`ObserverRoleDetailsHudHandler` 使用这两个字段组织 `职业[词条][词条]`，阵营行使用同一显示职业。扩展 provider 应仅读取同步数据。
+
+NoellesRoles 灵媒接管身体时提供灵媒职业和灵媒 UUID，因此观察者看到灵媒职业色、职业名及灵媒词条。准心“被某玩家附身”由 Noelles 使用动态附加行注册。原尸体的召唤前透视色由 Wathe 尸体显示 API 与 Noelles 专属组件共同处理。
+
+构建使用 `gradle.properties` 中的 `tmm_version` 对应本地 Wathe jar，当前为 `libs/wathe-1.3.4-1.21.1.jar`。更新显示 API 后按 Wathe、Harpy、Noelles 的顺序传递非 sources jar。
